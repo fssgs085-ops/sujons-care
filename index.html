@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUJON'S CARE | সুজন'স কেয়ার — Education & Coaching Center</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Hind Siliguri & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0F2A4A', light: '#1B3F6B', dark: '#091A2E' },
+            teal: { DEFAULT: '#0D9488', light: '#14B8A6', dark: '#0F766E' },
+            gold: { DEFAULT: '#D97706', light: '#F59E0B', dark: '#B45309' }
+          },
+          fontFamily: {
+            bn: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+            en: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      scroll-behavior: smooth;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+
+    .certificate-frame {
+      background: linear-gradient(135deg, #fffdf7 0%, #ffffff 50%, #f8fafc 100%);
+      border: 10px solid #0F2A4A;
+      outline: 3px solid #D97706;
+      outline-offset: -14px;
+      position: relative;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area, #print-area * { visibility: visible !important; }
+      #print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        z-index: 99999 !important;
+        padding: 16px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none no-print"></div>
+
+  <!-- Top Dynamic Notice Ticker -->
+  <div class="bg-navy-dark text-white text-sm py-2 px-3 flex items-center gap-3 overflow-hidden no-print border-b border-white/10">
+    <span class="bg-gold text-white font-semibold px-2.5 py-0.5 rounded-full text-xs shrink-0 flex items-center gap-1.5 shadow">
+      <i class="fa-solid fa-bullhorn"></i>
+      সর্বশেষ নোটিশ
+    </span>
+    <div class="overflow-hidden flex-1 relative">
+      <div id="ticker-content" class="animate-marquee text-slate-200 font-medium"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shrink-0 brand-logo-slot" data-logo-size="w-12 h-12"></div>
+          <div class="leading-tight">
+            <div class="flex items-baseline gap-2">
+              <span class="font-en font-extrabold text-lg sm:text-xl tracking-tight text-navy">SUJON'S CARE</span>
+              <span class="hidden sm:inline text-teal font-bold text-sm">| সুজন'স কেয়ার</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-600 font-medium line-clamp-1">একটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে।</p>
+          </div>
+        </button>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+          <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition">হোম</button>
+          <button data-nav="admission" onclick="navigate('admission')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition">ভর্তি ফরম</button>
+          <button data-nav="exam" onclick="navigate('exam')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition">অনলাইন পরীক্ষা</button>
+          <button data-nav="results" onclick="navigate('results')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition">রেজাল্ট</button>
+          <button data-nav="materials" onclick="navigate('materials')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition">স্টাডি ম্যাটেরিয়াল</button>
+          <button data-nav="certificate" onclick="navigate('certificate')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition">সার্টিফিকেট</button>
+          <button data-nav="admin" onclick="openAdminOrNavigate()" class="ml-2 px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white hover:bg-navy-light transition shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved text-gold-light"></i>
+            অ্যাডমিন প্যানেল
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-navy hover:bg-slate-100 transition" aria-label="Menu">
+          <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
+      <button onclick="navigate('home'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-house w-5"></i> হোম</button>
+      <button onclick="navigate('admission'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-file-signature w-5"></i> ভর্তি ফরম</button>
+      <button onclick="navigate('exam'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-laptop-code w-5"></i> অনলাইন পরীক্ষা</button>
+      <button onclick="navigate('results'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-chart-column w-5"></i> রেজাল্ট</button>
+      <button onclick="navigate('materials'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-book-open w-5"></i> স্টাডি ম্যাটেরিয়াল</button>
+      <button onclick="navigate('certificate'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-certificate w-5"></i> সার্টিফিকেট</button>
+      <button onclick="openAdminOrNavigate(); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold bg-navy text-white hover:bg-navy-light mt-2"><i class="fa-solid fa-shield-halved w-5 text-gold-light"></i> অ্যাডমিন প্যানেল</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== 1. HOME PAGE ==================== -->
+    <section id="view-home" class="app-view">
+      <div class="relative overflow-hidden bg-gradient-to-br from-navy-dark via-navy to-[#134E4A] text-white">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 26px 26px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-1.5 text-sm font-medium text-gold-light">
+                <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
+                ভর্তি চলছে ২০২৬–২০২৭ শিক্ষাবর্ষে
+              </div>
+              <div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+                  <span class="font-en">SUJON'S CARE</span>
+                  <span class="block text-teal-light mt-1">সুজন'স কেয়ার</span>
+                </h1>
+                <p class="font-en text-slate-200 text-base sm:text-lg font-medium mt-2 tracking-wide">Education &amp; Coaching Center</p>
+              </div>
+              <p class="text-lg sm:text-2xl font-semibold text-amber-300 border-l-4 border-gold pl-4 py-1">
+                "একটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে।"
+              </p>
+              <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+                দক্ষ ও অভিজ্ঞ শিক্ষকমণ্ডলীর নিবিড় তত্ত্বাবধানে এসএসসি, এইচএসসি, নবম-দশম এবং মডেল টেস্ট ব্যাচের শিক্ষার্থীদের আধুনিক পাঠদান, নিয়মিত মূল্যায়ন, অনলাইন পরীক্ষা ও ডিজিটাল রেজাল্ট সেবা।
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="navigate('admission')" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-white font-bold shadow-lg shadow-amber-900/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                  অনলাইন ভর্তি ফরম
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button onclick="navigate('results')" class="px-6 py-3 rounded-xl bg-teal hover:bg-teal-light text-white font-bold shadow-lg transition">
+                  <i class="fa-solid fa-chart-column mr-1"></i> রেজাল্ট দেখুন
+                </button>
+                <button onclick="navigate('exam')" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold transition">
+                  <i class="fa-solid fa-laptop-code mr-1"></i> অনলাইন পরীক্ষা
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Brand Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-20 h-20 flex items-center justify-center shrink-0 brand-logo-slot" data-logo-size="w-20 h-20"></div>
+                  <div>
+                    <h2 class="font-bold text-xl">কেন সুজন'স কেয়ার সেরা?</h2>
+                    <p class="text-slate-200 text-xs">আধুনিক শিক্ষা ব্যবস্থাপনার সকল সুবিধা এক ছাদের নিচে</p>
+                  </div>
+                </div>
+                <ul class="space-y-3 text-sm text-slate-100">
+                  <li class="flex items-start gap-2.5"><span class="mt-0.5 w-5 h-5 rounded-full bg-teal/30 text-teal-light flex items-center justify-center shrink-0 text-xs"><i class="fa-solid fa-check"></i></span><span>সাপ্তাহিক মডেল টেস্ট ও অনলাইন MCQ পরীক্ষার সুবিধা</span></li>
+                  <li class="flex items-start gap-2.5"><span class="mt-0.5 w-5 h-5 rounded-full bg-teal/30 text-teal-light flex items-center justify-center shrink-0 text-xs"><i class="fa-solid fa-check"></i></span><span>ডিজিটাল পেমেন্ট যাচাই ও তাৎক্ষণিক ভর্তি রসিদ</span></li>
+                  <li class="flex items-start gap-2.5"><span class="mt-0.5 w-5 h-5 rounded-full bg-teal/30 text-teal-light flex items-center justify-center shrink-0 text-xs"><i class="fa-solid fa-check"></i></span><span>রোল নম্বর দিয়ে যেকোনো সময় মার্কশিট ও সার্টিফিকেট ডাউনলোড</span></li>
+                  <li class="flex items-start gap-2.5"><span class="mt-0.5 w-5 h-5 rounded-full bg-teal/30 text-teal-light flex items-center justify-center shrink-0 text-xs"><i class="fa-solid fa-check"></i></span><span>অভিজ্ঞ শিক্ষকদের তৈরি PDF নোট ও লেকচার শিট</span></li>
+                </ul>
+                <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-slate-200">
+                  <span>ভর্তি ও পেমেন্ট স্ট্যাটাস চেক করতে চান?</span>
+                  <button onclick="navigate('admission'); switchAdmissionTab('status')" class="text-amber-300 font-bold hover:underline">যাচাই করুন →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="home-stats"></div>
+      </div>
+
+      <!-- Live Notice Board + Programs -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden h-full flex flex-col">
+            <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bell text-gold-light"></i>
+                <h2 class="font-bold text-lg">নোটিশ বোর্ড</h2>
+              </div>
+              <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full">লাইভ আপডেট</span>
+            </div>
+            <div id="home-notices-list" class="p-4 space-y-3 flex-1 overflow-y-auto max-h-[430px]"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy">চলমান ব্যাচ ও প্রোগ্রামসমূহ</h2>
+            <p class="text-slate-600 text-sm mt-1">প্রতিটি ব্যাচে সীমিত আসন ও নিবিড় পর্যবেক্ষণ নিশ্চিত করা হয়।</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-en font-bold mb-3">SSC</div>
+              <h3 class="font-bold text-lg text-navy">SSC 2027 ব্যাচ</h3>
+              <p class="text-xs text-teal font-semibold mb-2">বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা</p>
+              <p class="text-sm text-slate-600 mb-4">সপ্তাহে ৫ দিন ক্লাস, সাপ্তাহিক মডেল টেস্ট ও আলাদা ডাউট সলভিং সেশন।</p>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="font-bold text-navy text-sm">ফি: ৳১,৫০০ / মাস</span>
+                <button onclick="prefillBatch('SSC 2027')" class="text-xs font-bold text-teal hover:underline">ভর্তি হোন →</button>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-teal/10 text-teal flex items-center justify-center font-en font-bold mb-3">HSC</div>
+              <h3 class="font-bold text-lg text-navy">HSC 2027 ব্যাচ</h3>
+              <p class="text-xs text-teal font-semibold mb-2">পদার্থ, রসায়ন, গণিত, ইংরেজি ও আইসিটি</p>
+              <p class="text-sm text-slate-600 mb-4">বোর্ড ও অ্যাডমিশন ফোকাসড লেকচার শিট এবং নিয়মিত প্রোগ্রেস রিপোর্ট।</p>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="font-bold text-navy text-sm">ফি: ৳২,০০০ / মাস</span>
+                <button onclick="prefillBatch('HSC 2027')" class="text-xs font-bold text-teal hover:underline">ভর্তি হোন →</button>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-gold/10 text-gold flex items-center justify-center font-en font-bold mb-3">9-10</div>
+              <h3 class="font-bold text-lg text-navy">Class 9 &amp; 10 স্পেশাল</h3>
+              <p class="text-xs text-teal font-semibold mb-2">ভিত্তি মজবুত করার বিশেষ কোর্স</p>
+              <p class="text-sm text-slate-600 mb-4">বোর্ড পরীক্ষা অনুযায়ী গণিত, ইংরেজি ও বিজ্ঞানে বিশেষ যত্ন।</p>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="font-bold text-navy text-sm">ফি: ৳১,২০০ / মাস</span>
+                <button onclick="prefillBatch('Class 9')" class="text-xs font-bold text-teal hover:underline">ভর্তি হোন →</button>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-en font-bold mb-3">MT</div>
+              <h3 class="font-bold text-lg text-navy">মডেল টেস্ট ব্যাচ</h3>
+              <p class="text-xs text-teal font-semibold mb-2">পরীক্ষা ভীতি দূর করতে পূর্ণাঙ্গ প্রস্তুতি</p>
+              <p class="text-sm text-slate-600 mb-4">বোর্ড অনুরূপ প্রশ্নপত্রে সাপ্তাহিক ও ফাইনাল মডেল টেস্ট এবং তাৎক্ষণিক ফলাফল।</p>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                <span class="font-bold text-navy text-sm">ফি: ৳১,০০০ / মাস</span>
+                <button onclick="prefillBatch('Model Test Batch')" class="text-xs font-bold text-teal hover:underline">ভর্তি হোন →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ADMISSION & PAYMENT CHECK ==================== -->
+    <section id="view-admission" class="app-view hidden py-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-navy">অনলাইন ভর্তি ফরম ও পেমেন্ট যাচাই</h1>
+            <p class="text-slate-600 text-sm">সঠিক তথ্য দিয়ে ফরম পূরণ করুন এবং ট্রানজেকশন আইডি (TrxID) সংরক্ষণ করুন।</p>
+          </div>
+          <div class="inline-flex bg-slate-200/80 p-1 rounded-xl">
+            <button id="adm-tab-form" onclick="switchAdmissionTab('form')" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-navy shadow-sm transition">ভর্তি ফরম</button>
+            <button id="adm-tab-status" onclick="switchAdmissionTab('status')" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-navy transition">পেমেন্ট/স্ট্যাটাস যাচাই</button>
+          </div>
+        </div>
+
+        <div id="admission-form-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-gradient-to-r from-navy to-teal text-white p-6 flex flex-col sm:flex-row items-center gap-4 border-b-4 border-gold">
+            <div class="w-16 h-16 flex items-center justify-center shrink-0 brand-logo-slot" data-logo-size="w-16 h-16"></div>
+            <div class="text-center sm:text-left">
+              <h2 class="text-2xl font-extrabold">SUJON'S CARE | সুজন'স কেয়ার</h2>
+              <p class="font-en text-xs tracking-widest uppercase text-slate-200">Education &amp; Coaching Center — Official Admission Form</p>
+              <p class="text-amber-300 font-semibold text-sm mt-1">একটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে।</p>
+            </div>
+          </div>
+
+          <form id="admission-form" onsubmit="handleAdmissionSubmit(event)" class="p-6 sm:p-8 space-y-6">
+            <div>
+              <h3 class="text-base font-bold text-navy border-b border-slate-200 pb-2 mb-4">১. শিক্ষার্থীর ব্যক্তিগত তথ্য</h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম (বাংলায়) *</label>
+                  <input type="text" id="adm-name-bn" required placeholder="যেমন: তানভীর আহমেদ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর নাম (ইংরেজিতে) *</label>
+                  <input type="text" id="adm-name-en" required placeholder="e.g. Tanvir Ahmed" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">পিতার নাম *</label>
+                  <input type="text" id="adm-father" required placeholder="পিতার পূর্ণ নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">মাতার নাম *</label>
+                  <input type="text" id="adm-mother" required placeholder="মাতার পূর্ণ নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">শিক্ষার্থীর মোবাইল নম্বর *</label>
+                  <input type="tel" id="adm-phone" required placeholder="017XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">অভিভাবকের মোবাইল নম্বর *</label>
+                  <input type="tel" id="adm-guardian" required placeholder="018XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">শ্রেণি / ব্যাচ নির্বাচন *</label>
+                  <select id="adm-batch" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm bg-white">
+                    <option value="SSC 2027">SSC 2027</option>
+                    <option value="HSC 2027">HSC 2027</option>
+                    <option value="Class 9">Class 9</option>
+                    <option value="Class 10">Class 10</option>
+                    <option value="Model Test Batch">Model Test Batch</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">পূর্ববর্তী রেজাল্ট (GPA/নম্বর)</label>
+                  <input type="text" id="adm-prev-result" placeholder="যেমন: GPA 4.88 বা 85%" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">বর্তমান ঠিকানা *</label>
+                  <input type="text" id="adm-address" required placeholder="গ্রাম/মহল্লা, উপজেলা, জেলা" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base font-bold text-navy border-b border-slate-200 pb-2 mb-4">২. ভর্তি ফি পেমেন্ট তথ্য</h3>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-sm text-amber-900 mb-4">
+                <strong>পেমেন্ট নম্বর:</strong> বিকাশ / নগদ / রকেট (Personal): <span class="font-en font-bold">01700-000000</span>। টাকা পাঠানোর পর ট্রানজেকশন আইডি (TrxID) নিচে লিখুন।
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">পেমেন্ট মেথড *</label>
+                  <select id="adm-pay-method" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm bg-white">
+                    <option value="bKash">bKash</option>
+                    <option value="Nagad">Nagad</option>
+                    <option value="Rocket">Rocket</option>
+                    <option value="Cash">Cash (অফিসে জমা)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">পেমেন্ট পরিমাণ (৳) *</label>
+                  <input type="number" id="adm-pay-amount" required min="100" value="1500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en" />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-slate-700 mb-1">ট্রানজেকশন আইডি (TrxID) *</label>
+                  <input type="text" id="adm-trxid" required placeholder="যেমন: BKX92KD71A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en uppercase" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <p class="text-xs text-slate-500">ফরম জমা দেওয়ার পর আপনি একটি প্রিন্টেবল ভর্তি রসিদ ও ট্র্যাকিং আইডি পাবেন।</p>
+              <button type="submit" class="px-8 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold shadow-md transition flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> ভর্তি ফরম জমা দিন
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Status Checker -->
+        <div id="admission-status-panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+          <div>
+            <h2 class="text-xl font-bold text-navy">পেমেন্ট ও ভর্তির অবস্থা যাচাই করুন</h2>
+            <p class="text-sm text-slate-600">আপনার মোবাইল নম্বর অথবা ট্রানজেকশন আইডি (TrxID) দিয়ে বর্তমান স্ট্যাটাস দেখুন।</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="text" id="status-search-input" placeholder="মোবাইল নম্বর (017...) বা TrxID লিখুন" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en" />
+            <button onclick="checkPaymentStatus()" class="px-6 py-3 rounded-xl bg-teal hover:bg-teal-dark text-white font-bold transition">যাচাই করুন</button>
+          </div>
+          <p class="text-xs text-slate-500">ডেমো টেস্টের জন্য: <button onclick="document.getElementById('status-search-input').value='BKX78291A'; checkPaymentStatus();" class="font-en font-bold text-teal hover:underline">BKX78291A</button> | <button onclick="document.getElementById('status-search-input').value='NGD55412C'; checkPaymentStatus();" class="font-en font-bold text-teal hover:underline">NGD55412C</button></p>
+          <div id="status-search-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ONLINE EXAM PORTAL ==================== -->
+    <section id="view-exam" class="app-view hidden py-10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h1 class="text-2xl sm:text-3xl font-bold text-navy">অনলাইন পরীক্ষা পোর্টাল</h1>
+          <p class="text-slate-600 text-sm mt-1">নির্দিষ্ট সময়ের মধ্যে MCQ মডেল টেস্ট দিন এবং সাথে সাথে ফলাফল জানুন।</p>
+        </div>
+        <div id="exam-select-panel" class="grid sm:grid-cols-2 gap-4"></div>
+        <div id="exam-active-panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="active-exam-title" class="font-bold text-lg"></h2>
+              <p class="text-xs text-slate-300" id="active-exam-meta"></p>
+            </div>
+            <div class="bg-gold text-white font-en font-bold px-4 py-2 rounded-xl flex items-center gap-2 shadow">
+              <i class="fa-regular fa-clock"></i>
+              <span id="exam-timer">03:00</span>
+            </div>
+          </div>
+          <div id="exam-questions-container" class="p-6 space-y-6"></div>
+          <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+            <button onclick="cancelExam()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200 transition">বাতিল করুন</button>
+            <button onclick="submitExam()" class="px-6 py-2.5 rounded-xl bg-teal hover:bg-teal-dark text-white font-bold shadow transition">পরীক্ষা জমা দিন</button>
+          </div>
+        </div>
+        <div id="exam-result-panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. RESULTS PORTAL ==================== -->
+    <section id="view-results" class="app-view hidden py-10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+          <h1 class="text-2xl sm:text-3xl font-bold text-navy">রেজাল্ট প্রকাশ ও মার্কশিট</h1>
+          <p class="text-slate-600 text-sm">আপনার স্টুডেন্ট রোল/আইডি নম্বর দিয়ে প্রকাশিত ফলাফল দেখুন ও প্রিন্ট করুন।</p>
+          <div class="max-w-lg mx-auto flex flex-col sm:flex-row gap-3 pt-2">
+            <input type="text" id="result-roll-input" placeholder="রোল নম্বর লিখুন (যেমন: SC-2027-101)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en uppercase" />
+            <button onclick="searchStudentResult()" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold transition">রেজাল্ট খুঁজুন</button>
+          </div>
+          <p class="text-xs text-slate-500">
+            ডেমো রোল:
+            <button onclick="document.getElementById('result-roll-input').value='SC-2027-101'; searchStudentResult();" class="font-en font-bold text-teal hover:underline mx-1">SC-2027-101</button> |
+            <button onclick="document.getElementById('result-roll-input').value='SC-2027-102'; searchStudentResult();" class="font-en font-bold text-teal hover:underline mx-1">SC-2027-102</button>
+          </p>
+        </div>
+        <div id="result-display-area"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. STUDY MATERIALS ==================== -->
+    <section id="view-materials" class="app-view hidden py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-navy">স্টাডি ম্যাটেরিয়াল ডাউনলোড</h1>
+            <p class="text-slate-600 text-sm mt-1">ব্যাচ ও বিষয় অনুযায়ী PDF নোট, লেকচার শিট, সাজেশন এবং সিলেবাস।</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="mat-filter-batch" onchange="renderMaterials()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:ring-2 focus:ring-teal">
+              <option value="All">সব ব্যাচ</option>
+              <option value="SSC 2027">SSC 2027</option>
+              <option value="HSC 2027">HSC 2027</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Model Test Batch">Model Test Batch</option>
+            </select>
+            <select id="mat-filter-type" onchange="renderMaterials()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:ring-2 focus:ring-teal">
+              <option value="All">সব ধরন</option>
+              <option value="PDF নোট">PDF নোট</option>
+              <option value="লেকচার শিট">লেকচার শিট</option>
+              <option value="সাজেশন">সাজেশন</option>
+              <option value="সিলেবাস">সিলেবাস</option>
+            </select>
+          </div>
+        </div>
+        <div id="materials-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CERTIFICATE SYSTEM ==================== -->
+    <section id="view-certificate" class="app-view hidden py-10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <h1 class="text-2xl sm:text-3xl font-bold text-navy">সার্টিফিকেট তৈরি ও অনলাইন যাচাই</h1>
+          <p class="text-slate-600 text-sm mt-1">শিক্ষার্থীর রোল নম্বর দিয়ে অফিসিয়াল সার্টিফিকেট জেনারেট করুন অথবা সার্টিফিকেট আইডি দিয়ে যাচাই করুন।</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+            <h2 class="font-bold text-lg text-navy"><i class="fa-solid fa-award text-gold mr-1.5"></i> সার্টিফিকেট জেনারেটর</h2>
+            <select id="cert-student-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-teal"></select>
+            <button onclick="generateCertificate()" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold transition shadow-sm">সার্টিফিকেট তৈরি করুন</button>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+            <h2 class="font-bold text-lg text-navy"><i class="fa-solid fa-circle-check text-teal mr-1.5"></i> সার্টিফিকেট যাচাই (Verify)</h2>
+            <input type="text" id="cert-verify-input" placeholder="CERT-SC-2027-101" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-en uppercase outline-none focus:ring-2 focus:ring-teal" />
+            <button onclick="verifyCertificate()" class="w-full py-2.5 rounded-xl bg-teal hover:bg-teal-dark text-white font-bold transition shadow-sm">সার্টিফিকেট যাচাই করুন</button>
+            <div id="cert-verify-result"></div>
+          </div>
+        </div>
+        <div id="certificate-preview-wrapper" class="hidden space-y-4">
+          <div class="flex justify-end no-print">
+            <button onclick="printElement('certificate-printable')" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-white font-bold shadow flex items-center gap-2 transition">
+              <i class="fa-solid fa-print"></i> প্রিন্ট / PDF ডাউনলোড
+            </button>
+          </div>
+          <div id="certificate-printable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ADMIN PANEL ==================== -->
+    <section id="view-admin" class="app-view hidden py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="bg-navy text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-md">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-gold-light"></i>
+              অ্যাডমিন কন্ট্রোল প্যানেল
+            </h1>
+            <p class="text-xs text-slate-300 mt-0.5">SUJON'S CARE | সুজন'স কেয়ার — সম্পূর্ণ প্রতিষ্ঠান ব্যবস্থাপনা</p>
+          </div>
+          <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-semibold transition">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i> লগআউট
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+          <button data-admin-tab="overview" onclick="switchAdminTab('overview')" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition">ওভারভিউ</button>
+          <button data-admin-tab="admissions" onclick="switchAdminTab('admissions')" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition">ভর্তি অনুমোদন</button>
+          <button data-admin-tab="payments" onclick="switchAdminTab('payments')" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition">পেমেন্ট যাচাই</button>
+          <button data-admin-tab="students" onclick="switchAdminTab('students')" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition">শিক্ষার্থী ডেটাবেস</button>
+          <button data-admin-tab="notices" onclick="switchAdminTab('notices')" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition">নোটিশ পরিবর্তন</button>
+          <button data-admin-tab="results" onclick="switchAdminTab('results')" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition">রেজাল্ট প্রকাশ</button>
+          <button data-admin-tab="materials" onclick="switchAdminTab('materials')" class="admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold transition">ম্যাটেরিয়াল আপলোড</button>
+        </div>
+
+        <div id="admin-tab-content" class="space-y-6"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-dark text-slate-300 mt-16 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-3 sm:col-span-2">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 flex items-center justify-center shrink-0 brand-logo-slot" data-logo-size="w-12 h-12"></div>
+          <div>
+            <h3 class="font-bold text-white text-lg">SUJON'S CARE | সুজন'স কেয়ার</h3>
+            <p class="text-xs text-amber-300">একটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে।</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+          আধুনিক শিক্ষা পদ্ধতি, অভিজ্ঞ শিক্ষকমণ্ডলী এবং ডিজিটাল ম্যানেজমেন্ট সিস্টেমের মাধ্যমে শিক্ষার্থীদের উজ্জ্বল ভবিষ্যৎ গড়ার লক্ষ্যে আমরা সর্বদা প্রতিশ্রুতিবদ্ধ।
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-3 text-sm">দ্রুত লিংক</h4>
+        <ul class="space-y-2 text-sm">
+          <li><button onclick="navigate('admission')" class="hover:text-teal-light transition">অনলাইন ভর্তি ফরম</button></li>
+          <li><button onclick="navigate('exam')" class="hover:text-teal-light transition">অনলাইন পরীক্ষা</button></li>
+          <li><button onclick="navigate('results')" class="hover:text-teal-light transition">রেজাল্ট ও মার্কশিট</button></li>
+          <li><button onclick="navigate('certificate')" class="hover:text-teal-light transition">সার্টিফিকেট যাচাই</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-3 text-sm">যোগাযোগ</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>ঠিকানা: কলেজ রোড, রংপুর সদর, রংপুর</li>
+          <li class="font-en">মোবাইল: +880 1700-000000</li>
+          <li class="font-en">ইমেইল: info@sujonscare.edu.bd</li>
+          <li>সময়: সকাল ৮:০০ – রাত ৮:০০</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-slate-400 px-4">
+      © 2026–2027 <strong class="text-white">SUJON'S CARE (সুজন'স কেয়ার)</strong> — একটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে। সর্বস্বত্ব সংরক্ষিত।
+    </div>
+  </footer>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-navy text-white p-5 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg">অ্যাডমিন লগইন</h3>
+          <p class="text-xs text-slate-300">SUJON'S CARE কন্ট্রোল প্যানেল</p>
+        </div>
+        <button onclick="closeModal('admin-login-modal')" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+        <div class="bg-teal/10 border border-teal/30 rounded-xl p-3 text-xs text-navy">
+          Firebase Authentication দিয়ে Admin Email ও Password ব্যবহার করে প্রবেশ করুন।
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Admin Email</label>
+          <input type="email" id="login-user" required autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1">Password</label>
+          <input type="password" id="login-pass" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal outline-none text-sm font-en" />
+        </div>
+        <div class="flex flex-col gap-2 pt-2">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold transition">প্রবেশ করুন</button>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="generic-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-navy text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <h3 id="generic-modal-title" class="font-bold text-base sm:text-lg"></h3>
+        <button onclick="closeModal('generic-modal')" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div id="generic-modal-body" class="p-5 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Print Area -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- Firebase Authentication: admin sign-in and Firestore role check -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBX89CokDZuX8-cvPkM4Clmyd0BMb-3GfM",
+      authDomain: "sujon-carr.firebaseapp.com",
+      projectId: "sujon-carr",
+      storageBucket: "sujon-carr.firebasestorage.app",
+      messagingSenderId: "764392903121",
+      appId: "1:764392903121:web:6bc7ba7bc43a38414a90f0",
+      measurementId: "G-THTL06C93B"
+    };
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    const firestore = getFirestore(firebaseApp);
+
+    window.firebaseAdminLogin = async (email, password) => {
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      const profileSnap = await getDoc(doc(firestore, "users", credential.user.uid));
+      if (!profileSnap.exists() || profileSnap.data().role !== "admin") {
+        await signOut(auth);
+        throw new Error("এই অ্যাকাউন্টের Firestore role admin নয়। users/UID ডকুমেন্টে role: admin আছে কি না দেখুন।");
+      }
+      return credential.user.email;
+    };
+    window.firebaseAdminLogout = () => signOut(auth);
+  </script>
+
+  <script>
+    /* =====================================================================
+       REUSABLE EXACT SHIELD LOGO GENERATOR
+    ===================================================================== */
+    let logoCounter = 0;
+    function getBrandLogoSVG(sizeClass = 'w-12 h-12') {
+      const uid = ++logoCounter;
+      return `
+        <svg viewBox="0 0 120 135" class="${sizeClass} drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SUJON'S CARE Logo">
+          <defs>
+            <linearGradient id="scGrad_${uid}" x1="0" y1="0" x2="120" y2="135" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#104e75"/>
+              <stop offset="100%" stop-color="#0b3c5d"/>
+            </linearGradient>
+            <path id="scArc_${uid}" d="M 18 42 Q 60 19 102 42" fill="none"/>
+          </defs>
+          <path d="M60 5 L110 21 V68 C110 98 85 119 60 130 C35 119 10 98 10 68 V21 Z" fill="url(#scGrad_${uid})" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M60 11 L104 25 V67 C104 93 82 112 60 122 C38 112 16 93 16 67 V25 Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+          <text fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.4">
+            <textPath href="#scArc_${uid}" startOffset="50%" text-anchor="middle">SUJON'S CARE</textPath>
+          </text>
+          <polygon points="60,34 89,45 60,56 31,45" fill="#FFFFFF"/>
+          <path d="M43 50 V60 C43 65 77 65 77 60 V50 L60 57 Z" fill="#FFFFFF"/>
+          <path d="M84 47 V63" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="84" cy="64.5" r="2.6" fill="#FFFFFF"/>
+          <path d="M25 69 C39 69 51 72 60 79 C69 72 81 69 95 69 V95 C81 95 69 98 60 104 C51 98 39 95 25 95 Z" fill="#FFFFFF" stroke="#0b3c5d" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M28 73 C40 73 51 75.5 58.5 81.5 V99 C51 93.5 40 91.5 28 91.5 Z" fill="#0b3c5d" fill-opacity="0.08"/>
+          <path d="M92 73 C80 73 69 75.5 61.5 81.5 V99 C69 93.5 80 91.5 92 91.5 Z" fill="#0b3c5d" fill-opacity="0.08"/>
+          <path d="M60 79 V104" stroke="#0b3c5d" stroke-width="2"/>
+          <text x="35" y="83" fill="#0b3c5d" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.5">A</text>
+          <text x="46" y="83" fill="#0b3c5d" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8">2</text>
+          <text x="36" y="92" fill="#0b3c5d" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.5">1</text>
+          <text x="46" y="93" fill="#0b3c5d" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="8.5">B</text>
+          <text x="66" y="83" fill="#0b3c5d" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="8.5">ক</text>
+          <text x="77" y="83" fill="#0b3c5d" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="8.5">আ</text>
+          <text x="66" y="93" fill="#0b3c5d" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="8.5">অ</text>
+          <text x="77" y="93" fill="#0b3c5d" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="8.5">খ</text>
+          <text x="60" y="114" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="8.2" text-anchor="middle" letter-spacing="0.6">ESTD: 2025</text>
+        </svg>
+      `;
+    }
+
+    document.querySelectorAll('.brand-logo-slot').forEach(slot => {
+      slot.innerHTML = getBrandLogoSVG(slot.dataset.logoSize || 'w-12 h-12');
+    });
+
+    /* =====================================================================
+       STATE & SEED DATA
+    ===================================================================== */
+    const STORAGE_KEY = 'sujons_care_db_v2';
+
+    const DEFAULT_DATA = {
+      students: [
+        { id: 'SC-2027-101', nameBn: 'আরিফুল ইসলাম', nameEn: 'Ariful Islam', father: 'রফিকুল ইসলাম', mother: 'সালমা বেগম', phone: '01711223344', guardianPhone: '01711009988', batch: 'SSC 2027', address: 'মর্ডান মোড়, রংপুর', prevResult: 'GPA 5.00', status: 'Active', admissionDate: '2026-11-10' },
+        { id: 'SC-2027-102', nameBn: 'নুসরাত জাহান', nameEn: 'Nusrat Jahan', father: 'মাহবুব আলম', mother: 'নাছিমা আক্তার', phone: '01811223355', guardianPhone: '01811998877', batch: 'HSC 2027', address: 'লালবাগ, রংপুর', prevResult: 'GPA 4.92', status: 'Active', admissionDate: '2026-11-15' },
+        { id: 'SC-2027-103', nameBn: 'মাহফুজুর রহমান', nameEn: 'Mahfuzur Rahman', father: 'আব্দুল করিম', mother: 'রোকেয়া খাতুন', phone: '01911223366', guardianPhone: '01911887766', batch: 'Class 10', address: 'ধাপ, রংপুর', prevResult: 'GPA 4.75', status: 'Active', admissionDate: '2026-12-01' }
+      ],
+      admissions: [
+        { appId: 'APP-2027-01', nameBn: 'সাদিয়া সুলতানা', nameEn: 'Sadia Sultana', father: 'জাহাঙ্গীর আলম', mother: 'মনিরা বেগম', phone: '01755443322', guardianPhone: '01755001122', batch: 'SSC 2027', address: 'শাপলা চত্বর, রংপুর', prevResult: 'GPA 4.80', method: 'bKash', amount: 1500, trxId: 'BKX78291A', date: '2026-12-25', status: 'Pending' },
+        { appId: 'APP-2027-02', nameBn: 'ইমরান হোসেন', nameEn: 'Imran Hossain', father: 'শহিদুল ইসলাম', mother: 'শিরিন আক্তার', phone: '01855443311', guardianPhone: '01855002211', batch: 'HSC 2027', address: 'পায়রা চত্বর, রংপুর', prevResult: 'GPA 4.65', method: 'Nagad', amount: 2000, trxId: 'NGD55412C', date: '2026-12-26', status: 'Pending' }
+      ],
+      payments: [
+        { id: 'PAY-101', refId: 'SC-2027-101', studentName: 'আরিফুল ইসলাম', phone: '01711223344', batch: 'SSC 2027', method: 'bKash', amount: 1500, trxId: 'BKX10001Z', date: '2026-11-10', status: 'Verified' },
+        { id: 'PAY-102', refId: 'APP-2027-01', studentName: 'সাদিয়া সুলতানা', phone: '01755443322', batch: 'SSC 2027', method: 'bKash', amount: 1500, trxId: 'BKX78291A', date: '2026-12-25', status: 'Pending' },
+        { id: 'PAY-103', refId: 'APP-2027-02', studentName: 'ইমরান হোসেন', phone: '01855443311', batch: 'HSC 2027', method: 'Nagad', amount: 2000, trxId: 'NGD55412C', date: '2026-12-26', status: 'Pending' }
+      ],
+      notices: [
+        { id: 'N-1', title: 'SSC 2027 ও HSC 2027 নতুন ব্যাচে ভর্তি চলছে!', category: 'ভর্তি', date: '2026-12-26', pinned: true, details: 'সীমিত আসনে ভর্তি চলছে। দ্রুত অনলাইন ভর্তি ফরম পূরণ করে আপনার আসন নিশ্চিত করুন।' },
+        { id: 'N-2', title: 'সাপ্তাহিক মডেল টেস্ট (শুক্রবার সকাল ৯:০০টা)', category: 'পরীক্ষা', date: '2026-12-24', pinned: true, details: 'সকল ব্যাচের শিক্ষার্থীদের জন্য আগামী শুক্রবার সকাল ৯টায় বিশেষ মডেল টেস্ট অনুষ্ঠিত হবে।' },
+        { id: 'N-3', title: 'ডিসেম্বর মাসের অনলাইন রেজাল্ট প্রকাশিত হয়েছে', category: 'রেজাল্ট', date: '2026-12-20', pinned: false, details: 'শিক্ষার্থীরা ওয়েবসাইটের রেজাল্ট পোর্টালে নিজের রোল নম্বর দিয়ে মার্কশিট দেখতে ও প্রিন্ট করতে পারবে।' }
+      ],
+      results: [
+        { id: 'RES-1', roll: 'SC-2027-101', name: 'আরিফুল ইসলাম', batch: 'SSC 2027', examName: 'মাসিক মডেল টেস্ট — ডিসেম্বর ২০২৬', published: true, subjects: [{ name: 'বাংলা', marks: 88, total: 100 }, { name: 'ইংরেজি', marks: 84, total: 100 }, { name: 'গণিত', marks: 95, total: 100 }, { name: 'বিজ্ঞান', marks: 91, total: 100 }], gpa: '5.00', grade: 'A+', status: 'Pass' },
+        { id: 'RES-2', roll: 'SC-2027-102', name: 'নুসরাত জাহান', batch: 'HSC 2027', examName: 'মাসিক মডেল টেস্ট — ডিসেম্বর ২০২৬', published: true, subjects: [{ name: 'পদার্থবিজ্ঞান', marks: 82, total: 100 }, { name: 'রসায়ন', marks: 79, total: 100 }, { name: 'উচ্চতর গণিত', marks: 86, total: 100 }, { name: 'আইসিটি', marks: 90, total: 100 }], gpa: '4.75', grade: 'A', status: 'Pass' }
+      ],
+      materials: [
+        { id: 'MAT-1', title: 'SSC গণিত — ত্রিকোণমিতি ও পরিমিতি সম্পূর্ণ শিট', batch: 'SSC 2027', subject: 'গণিত', type: 'লেকচার শিট', date: '2026-12-18', description: 'বোর্ড পরীক্ষার জন্য গুরুত্বপূর্ণ সকল সূত্র ও সৃজনশীল প্রশ্নের সমাধান।' },
+        { id: 'MAT-2', title: 'HSC পদার্থবিজ্ঞান — ভেক্টর ও গতিবিদ্যা নোট', batch: 'HSC 2027', subject: 'পদার্থবিজ্ঞান', type: 'PDF নোট', date: '2026-12-20', description: 'সহজ ভাষায় ব্যাখ্যাসহ গাণিতিক সমস্যা ও অ্যাডমিশন টিপস।' },
+        { id: 'MAT-3', title: 'ইংরেজি ২য় পত্র — ফাইনাল সাজেশন ২০২৭', batch: 'Class 10', subject: 'ইংরেজি', type: 'সাজেশন', date: '2026-12-22', description: 'গ্রামার, প্যারাগ্রাফ, ইমেইল ও কম্পোজিশনের বাছাইকৃত সাজেশন।' }
+      ]
+    };
+
+    const EXAMS_BANK = [
+      {
+        id: 'exam-math', title: 'গণিত ও বিজ্ঞান মডেল টেস্ট (MCQ)', batch: 'SSC / Class 9-10', durationSec: 180,
+        questions: [
+          { q: '১. সমকোণী ত্রিভুজের অতিভুজের ওপর অঙ্কিত বর্গক্ষেত্র অপর দুই বাহুর বর্গক্ষেত্রের সমষ্টির সমান — এটি কার উপপাদ্য?', opts: ['ইউক্লিড', 'পিথাগোরাস', 'থ্যালেস', 'আর্কিমিডিস'], ans: 1 },
+          { q: '২. sin 90° এর মান কত?', opts: ['0', '1/2', '1', '√3/2'], ans: 2 },
+          { q: '৩. পানির রাসায়নিক সংকেত কোনটি?', opts: ['CO₂', 'H₂O', 'O₂', 'NaCl'], ans: 1 },
+          { q: '৪. নিচের কোনটি মৌলিক সংখ্যা?', opts: ['৯', '১৫', '১৭', '২১'], ans: 2 },
+          { q: '৫. বলের SI একক কী?', opts: ['জুল', 'ওয়াট', 'নিউটন', 'প্যাসকেল'], ans: 2 }
+        ]
+      },
+      {
+        id: 'exam-bn-en', title: 'বাংলা ও ইংরেজি মডেল টেস্ট (MCQ)', batch: 'সকল ব্যাচ', durationSec: 180,
+        questions: [
+          { q: '১. বাংলা বর্ণমালায় মোট বর্ণ কয়টি?', opts: ['৪৯টি', '৫০টি', '৫১টি', '৫২টি'], ans: 1 },
+          { q: '২. Choose the correct spelling:', opts: ['Educaton', 'Education', 'Educcation', 'Eduecation'], ans: 1 },
+          { q: '৩. "সূর্য" এর সমার্থক শব্দ কোনটি?', opts: ['শশী', 'রবি', 'পবন', 'বারি'], ans: 1 },
+          { q: '৪. He ___ to school every day.', opts: ['go', 'goes', 'going', 'gone'], ans: 1 },
+          { q: '৫. বাংলা সাহিত্যে "বিদ্রোহী কবি" কে?', opts: ['রবীন্দ্রনাথ ঠাকুর', 'কাজী নজরুল ইসলাম', 'জসীমউদ্দীন', 'মাইকেল মধুসূদন দত্ত'], ans: 1 }
+        ]
+      }
+    ];
+
+    let db = loadDB();
+    let isAdminLoggedIn = false;
+    let currentAdminTab = 'overview';
+    let activeExam = null;
+    let examTimerInterval = null;
+    let examTimeLeft = 0;
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { console.error(e); }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function toast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const colors = { success: 'bg-teal text-white', error: 'bg-red-600 text-white', info: 'bg-navy text-white', warning: 'bg-gold text-white' };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function printElement(elementId) {
+      const src = document.getElementById(elementId);
+      const area = document.getElementById('print-area');
+      area.innerHTML = src.innerHTML;
+      area.classList.remove('hidden');
+      window.print();
+      setTimeout(() => { area.classList.add('hidden'); area.innerHTML = ''; }, 400);
+    }
+
+    /* Navigation */
+    function navigate(view) {
+      document.querySelectorAll('.app-view').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${view}`)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('bg-teal/10', btn.dataset.nav === view);
+        btn.classList.toggle('text-teal-dark', btn.dataset.nav === view);
+        btn.classList.toggle('text-slate-700', btn.dataset.nav !== view);
+      });
+      if (view === 'home') renderHome();
+      if (view === 'exam') renderExamList();
+      if (view === 'materials') renderMaterials();
+      if (view === 'certificate') populateCertificateDropdown();
+      if (view === 'admin') renderAdminTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      menu.classList.toggle('hidden');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    }
+
+    function prefillBatch(batchName) {
+      navigate('admission');
+      switchAdmissionTab('form');
+      document.getElementById('adm-batch').value = batchName;
+      toast(`${batchName} ব্যাচ নির্বাচন করা হয়েছে`, 'info');
+    }
+
+    /* 1. Home */
+    function renderTicker() {
+      const pinned = db.notices.filter(n => n.pinned);
+      const list = pinned.length ? pinned : db.notices.slice(0, 3);
+      document.getElementById('ticker-content').innerHTML = list.map(n => `<span class="mx-6">★ <strong>${esc(n.title)}</strong> (${esc(n.date)})</span>`).join(' • ');
+    }
+
+    function renderHome() {
+      renderTicker();
+      document.getElementById('home-stats').innerHTML = `
+        <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center"><div class="text-3xl font-extrabold font-en text-navy">${db.students.length}+</div><div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">মোট শিক্ষার্থী</div></div>
+        <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center"><div class="text-3xl font-extrabold font-en text-teal">5</div><div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">চলমান ব্যাচ</div></div>
+        <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center"><div class="text-3xl font-extrabold font-en text-gold">98%</div><div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">সফলতার হার</div></div>
+        <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center"><div class="text-3xl font-extrabold font-en text-navy">${db.materials.length}</div><div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">স্টাডি ম্যাটেরিয়াল</div></div>
+      `;
+      const sorted = [...db.notices].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+      document.getElementById('home-notices-list').innerHTML = sorted.length
+        ? sorted.map(n => `
+          <div class="p-4 rounded-xl border ${n.pinned ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50 border-slate-200'}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${n.pinned ? 'bg-gold text-white' : 'bg-teal/15 text-teal-dark'}">${n.pinned ? '📌 পিন্ড • ' : ''}${esc(n.category)}</span>
+              <span class="text-xs font-en text-slate-500">${esc(n.date)}</span>
+            </div>
+            <h3 class="font-bold text-navy text-sm sm:text-base">${esc(n.title)}</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${esc(n.details)}</p>
+          </div>
+        `).join('')
+        : `<p class="text-center text-slate-500 text-sm py-8">কোনো নোটিশ নেই।</p>`;
+    }
+
+    /* 2. Admission & Payment */
+    function switchAdmissionTab(tab) {
+      document.getElementById('admission-form-panel').classList.toggle('hidden', tab !== 'form');
+      document.getElementById('admission-status-panel').classList.toggle('hidden', tab !== 'status');
+      document.getElementById('adm-tab-form').className = tab === 'form' ? 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-navy shadow-sm transition' : 'px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-navy transition';
+      document.getElementById('adm-tab-status').className = tab === 'status' ? 'px-4 py-2 rounded-lg text-sm font-bold bg-white text-navy shadow-sm transition' : 'px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-navy transition';
+    }
+
+    function handleAdmissionSubmit(e) {
+      e.preventDefault();
+      const today = new Date().toISOString().slice(0, 10);
+      const appId = `APP-2027-${String(db.admissions.length + 1).padStart(2, '0')}`;
+      const record = {
+        appId,
+        nameBn: document.getElementById('adm-name-bn').value.trim(),
+        nameEn: document.getElementById('adm-name-en').value.trim(),
+        father: document.getElementById('adm-father').value.trim(),
+        mother: document.getElementById('adm-mother').value.trim(),
+        phone: document.getElementById('adm-phone').value.trim(),
+        guardianPhone: document.getElementById('adm-guardian').value.trim(),
+        batch: document.getElementById('adm-batch').value,
+        prevResult: document.getElementById('adm-prev-result').value.trim() || 'N/A',
+        address: document.getElementById('adm-address').value.trim(),
+        method: document.getElementById('adm-pay-method').value,
+        amount: Number(document.getElementById('adm-pay-amount').value),
+        trxId: document.getElementById('adm-trxid').value.trim().toUpperCase(),
+        date: today, status: 'Pending'
+      };
+      db.admissions.unshift(record);
+      db.payments.unshift({ id: `PAY-${Date.now().toString().slice(-4)}`, refId: appId, studentName: record.nameBn, phone: record.phone, batch: record.batch, method: record.method, amount: record.amount, trxId: record.trxId, date: today, status: 'Pending' });
+      saveDB();
+      document.getElementById('admission-form').reset();
+      toast('ভর্তি ফরম সফলভাবে জমা হয়েছে!', 'success');
+
+      document.getElementById('generic-modal-title').textContent = 'ভর্তি আবেদন রসিদ';
+      document.getElementById('generic-modal-body').innerHTML = `
+        <div id="receipt-print-box" class="border-2 border-navy rounded-2xl p-6 space-y-4">
+          <div class="text-center border-b-2 border-gold pb-3">
+            <h2 class="text-xl font-extrabold text-navy">SUJON'S CARE | সুজন'স কেয়ার</h2>
+            <p class="text-xs font-semibold text-gold-dark mt-0.5">একটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে।</p>
+            <span class="inline-block mt-2 px-3 py-0.5 rounded-full bg-teal/15 text-teal-dark text-xs font-bold">ভর্তি আবেদন ও পেমেন্ট রসিদ</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div><span class="text-slate-500">আবেদন আইডি:</span> <strong class="font-en text-navy">${esc(record.appId)}</strong></div>
+            <div><span class="text-slate-500">তারিখ:</span> <strong class="font-en">${esc(record.date)}</strong></div>
+            <div><span class="text-slate-500">শিক্ষার্থী:</span> <strong>${esc(record.nameBn)}</strong></div>
+            <div><span class="text-slate-500">ব্যাচ:</span> <strong>${esc(record.batch)}</strong></div>
+            <div><span class="text-slate-500">মোবাইল:</span> <strong class="font-en">${esc(record.phone)}</strong></div>
+            <div><span class="text-slate-500">মেথড:</span> <strong>${esc(record.method)}</strong></div>
+            <div><span class="text-slate-500">পরিমাণ:</span> <strong class="font-en">৳${record.amount}</strong></div>
+            <div><span class="text-slate-500">TrxID:</span> <strong class="font-en text-teal-dark">${esc(record.trxId)}</strong></div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 text-center">স্ট্যাটাস: <strong>Pending (অনুমোদনের অপেক্ষায়)</strong></div>
+        </div>
+        <div class="mt-4 flex justify-end"><button onclick="printElement('receipt-print-box')" class="px-5 py-2 rounded-xl bg-navy text-white text-sm font-bold">রসিদ প্রিন্ট করুন</button></div>
+      `;
+      openModal('generic-modal');
+    }
+
+    function checkPaymentStatus() {
+      const q = document.getElementById('status-search-input').value.trim().toLowerCase();
+      const box = document.getElementById('status-search-result');
+      if (!q) { box.innerHTML = `<p class="text-sm text-red-600 font-semibold">মোবাইল নম্বর অথবা TrxID লিখুন।</p>`; return; }
+      const matches = db.payments.filter(p => p.trxId.toLowerCase() === q || p.phone.includes(q) || p.refId.toLowerCase() === q);
+      box.innerHTML = matches.length
+        ? matches.map(p => {
+            const badge = p.status === 'Verified' ? 'bg-emerald-100 text-emerald-700' : p.status === 'Rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800';
+            return `<div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-4 mb-3">
+              <div class="text-sm"><div class="font-bold text-navy">${esc(p.studentName)} <span class="text-xs font-en text-slate-500">(${esc(p.refId)})</span></div><div class="text-xs text-slate-600">${esc(p.batch)} • ${esc(p.method)} ৳${p.amount} • TrxID: <strong class="font-en">${esc(p.trxId)}</strong></div></div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${badge}">${esc(p.status)}</span>
+            </div>`;
+          }).join('')
+        : `<div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">কোনো তথ্য পাওয়া যায়নি।</div>`;
+    }
+
+    /* 3. Online Exam */
+    function renderExamList() {
+      document.getElementById('exam-select-panel').classList.remove('hidden');
+      document.getElementById('exam-active-panel').classList.add('hidden');
+      document.getElementById('exam-result-panel').classList.add('hidden');
+      document.getElementById('exam-select-panel').innerHTML = EXAMS_BANK.map(ex => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal/15 text-teal-dark">${esc(ex.batch)}</span><h3 class="font-bold text-lg text-navy mt-3">${esc(ex.title)}</h3><p class="text-xs text-slate-600 mt-1">মোট প্রশ্ন: ${ex.questions.length}টি | সময়: ${Math.floor(ex.durationSec/60)} মিনিট</p></div>
+          <button onclick="startExam('${ex.id}')" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm transition">পরীক্ষা শুরু করুন</button>
+        </div>
+      `).join('');
+    }
+
+    function startExam(examId) {
+      activeExam = EXAMS_BANK.find(e => e.id === examId);
+      if (!activeExam) return;
+      document.getElementById('exam-select-panel').classList.add('hidden');
+      document.getElementById('exam-active-panel').classList.remove('hidden');
+      document.getElementById('active-exam-title').textContent = activeExam.title;
+      document.getElementById('active-exam-meta').textContent = `মোট প্রশ্ন: ${activeExam.questions.length}টি • ব্যাচ: ${activeExam.batch}`;
+      document.getElementById('exam-questions-container').innerHTML = activeExam.questions.map((q, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+          <p class="font-bold text-navy text-sm sm:text-base">${esc(q.q)}</p>
+          <div class="grid sm:grid-cols-2 gap-2">${q.opts.map((opt, oi) => `<label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 bg-white hover:border-teal cursor-pointer text-sm"><input type="radio" name="q_${idx}" value="${oi}" class="text-teal" /><span>${esc(opt)}</span></label>`).join('')}</div>
+        </div>
+      `).join('');
+      examTimeLeft = activeExam.durationSec;
+      updateExamTimerUI();
+      clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        examTimeLeft--;
+        updateExamTimerUI();
+        if (examTimeLeft <= 0) { clearInterval(examTimerInterval); submitExam(); }
+      }, 1000);
+    }
+
+    function updateExamTimerUI() {
+      const m = String(Math.floor(examTimeLeft / 60)).padStart(2, '0');
+      const s = String(examTimeLeft % 60).padStart(2, '0');
+      document.getElementById('exam-timer').textContent = `${m}:${s}`;
+    }
+
+    function cancelExam() { clearInterval(examTimerInterval); renderExamList(); }
+
+    function submitExam() {
+      clearInterval(examTimerInterval);
+      if (!activeExam) return;
+      let correct = 0, wrong = 0;
+      activeExam.questions.forEach((q, idx) => {
+        const sel = document.querySelector(`input[name="q_${idx}"]:checked`);
+        if (!sel) return;
+        if (Number(sel.value) === q.ans) correct++; else wrong++;
+      });
+      const total = activeExam.questions.length;
+      const pct = Math.round((correct / total) * 100);
+      let grade = 'F', gpa = '0.00';
+      if (pct >= 80) { grade = 'A+'; gpa = '5.00'; } else if (pct >= 70) { grade = 'A'; gpa = '4.00'; } else if (pct >= 60) { grade = 'A-'; gpa = '3.50'; } else if (pct >= 50) { grade = 'B'; gpa = '3.00'; } else if (pct >= 40) { grade = 'C'; gpa = '2.00'; }
+
+      document.getElementById('exam-active-panel').classList.add('hidden');
+      const panel = document.getElementById('exam-result-panel');
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 mx-auto rounded-full bg-teal/15 text-teal flex items-center justify-center text-3xl font-bold">${grade}</div>
+          <h2 class="text-2xl font-bold text-navy">পরীক্ষা সম্পন্ন হয়েছে!</h2>
+          <p class="text-sm text-slate-600">${esc(activeExam.title)}</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-2xl font-bold font-en text-emerald-700">${correct}</div><div class="text-xs text-slate-600">সঠিক</div></div>
+          <div class="p-3 rounded-xl bg-red-50 border border-red-200"><div class="text-2xl font-bold font-en text-red-700">${wrong}</div><div class="text-xs text-slate-600">ভুল</div></div>
+          <div class="p-3 rounded-xl bg-slate-100 border border-slate-200"><div class="text-2xl font-bold font-en text-navy">${pct}%</div><div class="text-xs text-slate-600">নম্বর</div></div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-2xl font-bold font-en text-gold">${gpa}</div><div class="text-xs text-slate-600">GPA</div></div>
+        </div>
+        <div class="text-center"><button onclick="renderExamList()" class="px-6 py-2.5 rounded-xl bg-navy text-white text-sm font-bold">আরেকটি পরীক্ষা দিন</button></div>
+      `;
+    }
+
+    /* 4. Results */
+    function searchStudentResult() {
+      const roll = document.getElementById('result-roll-input').value.trim().toUpperCase();
+      const area = document.getElementById('result-display-area');
+      const found = db.results.filter(r => r.roll.toUpperCase() === roll && r.published);
+      if (!found.length) {
+        area.innerHTML = `<div class="bg-red-50 border border-red-200 rounded-2xl p-6 text-center text-red-700 text-sm font-semibold">রোল <strong>${esc(roll)}</strong>-এর কোনো প্রকাশিত ফলাফল পাওয়া যায়নি।</div>`;
+        return;
+      }
+      area.innerHTML = found.map((res, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6">
+          <div id="marksheet-${idx}" class="p-6 sm:p-8 space-y-5">
+            <div class="text-center border-b-2 border-navy pb-4">
+              <div class="flex justify-center mb-2">${getBrandLogoSVG('w-14 h-14')}</div>
+              <h2 class="text-2xl font-extrabold text-navy">SUJON'S CARE | সুজন'স কেয়ার</h2>
+              <p class="text-xs font-semibold text-gold-dark mt-0.5">একটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে।</p>
+              <div class="mt-2 inline-block px-3 py-1 rounded-full bg-teal/15 text-teal-dark text-xs font-bold">${esc(res.examName)}</div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div><span class="text-slate-500">শিক্ষার্থীর নাম:</span> <strong>${esc(res.name)}</strong></div>
+              <div><span class="text-slate-500">রোল:</span> <strong class="font-en text-navy">${esc(res.roll)}</strong></div>
+              <div><span class="text-slate-500">ব্যাচ:</span> <strong>${esc(res.batch)}</strong></div>
+              <div><span class="text-slate-500">ফলাফল:</span> <strong class="${res.status === 'Pass' ? 'text-emerald-600' : 'text-red-600'}">${res.status === 'Pass' ? 'উত্তীর্ণ (PASS)' : 'অকৃতকার্য (FAIL)'}</strong></div>
+            </div>
+            <table class="w-full text-sm border-collapse">
+              <thead><tr class="bg-navy text-white"><th class="text-left px-4 py-2.5 rounded-tl-lg">বিষয়</th><th class="text-center px-4 py-2.5">পূর্ণমান</th><th class="text-center px-4 py-2.5 rounded-tr-lg">প্রাপ্ত নম্বর</th></tr></thead>
+              <tbody>${res.subjects.map(s => `<tr class="border-b border-slate-200"><td class="px-4 py-2.5 font-medium">${esc(s.name)}</td><td class="px-4 py-2.5 text-center font-en">${s.total}</td><td class="px-4 py-2.5 text-center font-en font-bold text-navy">${s.marks}</td></tr>`).join('')}</tbody>
+            </table>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div class="text-sm font-bold text-navy">GPA: <span class="font-en text-teal text-lg">${esc(res.gpa)}</span> | গ্রেড: <span class="font-en text-gold text-lg">${esc(res.grade)}</span></div>
+              <div class="text-xs text-slate-500 border-t border-slate-400 pt-1 px-6">পরিচালকের স্বাক্ষর</div>
+            </div>
+          </div>
+          <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end"><button onclick="printElement('marksheet-${idx}')" class="px-5 py-2 rounded-xl bg-navy text-white text-sm font-bold">মার্কশিট প্রিন্ট করুন</button></div>
+        </div>
+      `).join('');
+    }
+
+    /* 5. Study Materials */
+    function renderMaterials() {
+      const batch = document.getElementById('mat-filter-batch').value;
+      const type = document.getElementById('mat-filter-type').value;
+      const filtered = db.materials.filter(m => (batch === 'All' || m.batch === batch) && (type === 'All' || m.type === type));
+      document.getElementById('materials-grid').innerHTML = filtered.length
+        ? filtered.map(m => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-3"><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-navy/10 text-navy">${esc(m.type)}</span><span class="text-xs font-en text-slate-400">${esc(m.date)}</span></div>
+              <h3 class="font-bold text-navy text-base">${esc(m.title)}</h3>
+              <p class="text-xs font-semibold text-teal mt-1">${esc(m.batch)} • ${esc(m.subject)}</p>
+              <p class="text-sm text-slate-600 mt-2">${esc(m.description)}</p>
+            </div>
+            <button onclick="downloadMaterial('${m.id}')" class="w-full py-2 rounded-xl bg-teal hover:bg-teal-dark text-white text-xs font-bold transition"><i class="fa-solid fa-download mr-1"></i> ডাউনলোড করুন</button>
+          </div>
+        `).join('')
+        : `<div class="sm:col-span-2 lg:col-span-3 text-center py-10 text-slate-500 bg-white rounded-2xl border border-slate-200">কোনো ম্যাটেরিয়াল পাওয়া যায়নি।</div>`;
+    }
+
+    function downloadMaterial(id) {
+      const m = db.materials.find(x => x.id === id);
+      if (!m) return;
+      const blob = new Blob([`SUJON'S CARE (সুজন'স কেয়ার)\nএকটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে।\n\nশিরোনাম: ${m.title}\nব্যাচ: ${m.batch}\nবিষয়: ${m.subject}\nধরন: ${m.type}\n\n${m.description}`], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${m.subject}_${m.batch.replace(/\s+/g, '_')}.txt`; a.click();
+      URL.revokeObjectURL(url);
+      toast(`"${m.title}" ডাউনলোড শুরু হয়েছে`, 'success');
+    }
+
+    /* 6. Certificate */
+    function populateCertificateDropdown() {
+      document.getElementById('cert-student-select').innerHTML = db.students.map(s => `<option value="${esc(s.id)}">${esc(s.id)} — ${esc(s.nameBn)} (${esc(s.batch)})</option>`).join('');
+    }
+
+    function generateCertificate() {
+      const s = db.students.find(x => x.id === document.getElementById('cert-student-select').value);
+      if (!s) return;
+      const today = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('certificate-printable').innerHTML = `
+        <div class="certificate-frame rounded-xl p-8 sm:p-12 text-center shadow-xl">
+          <div class="flex justify-center mb-4">${getBrandLogoSVG('w-24 h-24')}</div>
+          <h2 class="font-en text-2xl sm:text-3xl font-extrabold text-navy tracking-wide">SUJON'S CARE | সুজন'স কেয়ার</h2>
+          <p class="font-en text-xs uppercase tracking-[0.2em] text-teal font-bold mt-1">Education &amp; Coaching Center</p>
+          <p class="text-sm font-semibold text-gold-dark mt-1">একটি ছায়া প্রতিষ্ঠান, আদর্শ মানুষ গড়ার প্রত্যয়ে।</p>
+          <div class="my-6"><span class="inline-block px-6 py-1.5 rounded-full bg-navy text-gold-light font-en text-xs sm:text-sm font-bold tracking-widest uppercase">Certificate of Achievement</span></div>
+          <p class="text-slate-600 text-sm sm:text-base">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে,</p>
+          <h3 class="text-2xl sm:text-4xl font-extrabold text-navy my-3 font-en">${esc(s.nameEn)} <span class="font-bn text-xl sm:text-2xl font-bold text-teal">(${esc(s.nameBn)})</span></h3>
+          <p class="text-slate-700 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">রোল/আইডি: <strong class="font-en text-navy">${esc(s.id)}</strong>, ব্যাচ: <strong>${esc(s.batch)}</strong> — সুজন'স কেয়ার-এ কৃতিত্ব ও নিষ্ঠার সাথে কোর্স সম্পন্ন করেছেন।</p>
+          <div class="mt-10 grid grid-cols-3 gap-4 items-end text-xs sm:text-sm">
+            <div class="text-left"><div class="font-en font-bold text-navy">CERT-${esc(s.id)}</div><div class="text-slate-500">${today}</div></div>
+            <div class="text-center"><span class="text-[11px] font-en font-bold text-teal">✓ Verified Digital Seal</span></div>
+            <div class="text-right"><div class="border-t-2 border-navy inline-block pt-1 px-4"><div class="font-en font-bold text-navy">Sujon</div><div class="text-[11px] text-slate-500">Director, SUJON'S CARE</div></div></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('certificate-preview-wrapper').classList.remove('hidden');
+      toast('সার্টিফিকেট সফলভাবে তৈরি হয়েছে!', 'success');
+    }
+
+    function verifyCertificate() {
+      const val = document.getElementById('cert-verify-input').value.trim().toUpperCase().replace(/^CERT-/, '');
+      const s = db.students.find(x => x.id.toUpperCase() === val);
+      document.getElementById('cert-verify-result').innerHTML = s
+        ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">✓ বৈধ সার্টিফিকেট! শিক্ষার্থী: <strong>${esc(s.nameBn)}</strong> (${esc(s.id)}), ব্যাচ: ${esc(s.batch)}।</div>`
+        : `<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">✗ এই আইডির কোনো বৈধ সার্টিফিকেট পাওয়া যায়নি।</div>`;
+    }
+
+    /* 7. Admin Panel */
+    function openAdminOrNavigate() { if (isAdminLoggedIn) navigate('admin'); else openModal('admin-login-modal'); }
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-user').value.trim();
+      const password = document.getElementById('login-pass').value;
+      try {
+        if (!window.firebaseAdminLogin) throw new Error('Firebase লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজ রিফ্রেশ করুন।');
+        await window.firebaseAdminLogin(email, password);
+        isAdminLoggedIn = true; closeModal('admin-login-modal');
+        toast('স্বাগতম! অ্যাডমিন প্যানেলে প্রবেশ করেছেন।'); navigate('admin');
+      } catch (err) {
+        console.error(err);
+        toast(err.code === 'auth/invalid-credential' ? 'Email অথবা Password সঠিক নয়।' : (err.message || 'লগইন করা যায়নি।'), 'error');
+      }
+    }
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      if (window.firebaseAdminLogout) window.firebaseAdminLogout().catch(console.error);
+      toast('লগআউট হয়েছে।', 'info'); navigate('home');
+    }
+    function switchAdminTab(tab) { currentAdminTab = tab; renderAdminTab(); }
+
+    function renderAdminTab() {
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.className = btn.dataset.adminTab === currentAdminTab ? 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white shadow-sm transition' : 'admin-tab-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition';
+      });
+      const c = document.getElementById('admin-tab-content');
+      if (currentAdminTab === 'overview') {
+        const verifiedTotal = db.payments.filter(p => p.status === 'Verified').reduce((s, p) => s + p.amount, 0);
+        c.innerHTML = `
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">মোট শিক্ষার্থী</div><div class="text-3xl font-extrabold font-en text-navy mt-1">${db.students.length}</div></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">পেন্ডিং ভর্তি</div><div class="text-3xl font-extrabold font-en text-gold mt-1">${db.admissions.filter(a => a.status === 'Pending').length}</div></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">পেন্ডিং পেমেন্ট</div><div class="text-3xl font-extrabold font-en text-red-600 mt-1">${db.payments.filter(p => p.status === 'Pending').length}</div></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">মোট যাচাইকৃত আয়</div><div class="text-3xl font-extrabold font-en text-teal mt-1">৳${verifiedTotal}</div></div>
+          </div>`;
+      } else if (currentAdminTab === 'admissions') {
+        c.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 border-b text-slate-600"><tr><th class="text-left p-4">আবেদন আইডি</th><th class="text-left p-4">নাম ও মোবাইল</th><th class="text-left p-4">ব্যাচ</th><th class="text-left p-4">পেমেন্ট</th><th class="text-left p-4">স্ট্যাটাস</th><th class="text-right p-4">অ্যাকশন</th></tr></thead><tbody>${db.admissions.map(a => `<tr class="border-b border-slate-100"><td class="p-4 font-en font-bold text-navy">${esc(a.appId)}</td><td class="p-4"><div class="font-bold">${esc(a.nameBn)}</div><div class="text-xs font-en text-slate-500">${esc(a.phone)}</div></td><td class="p-4">${esc(a.batch)}</td><td class="p-4">${esc(a.method)} ৳${a.amount}<div class="text-xs font-en text-teal-dark">${esc(a.trxId)}</div></td><td class="p-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${a.status==='Approved'?'bg-emerald-100 text-emerald-700':a.status==='Rejected'?'bg-red-100 text-red-700':'bg-amber-100 text-amber-800'}">${esc(a.status)}</span></td><td class="p-4 text-right whitespace-nowrap">${a.status==='Pending'?`<button onclick="approveAdmission('${a.appId}')" class="px-3 py-1 rounded-lg bg-teal text-white text-xs font-bold mr-1">Approve</button><button onclick="rejectAdmission('${a.appId}')" class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold">Reject</button>`:'<span class="text-xs text-slate-400">সম্পন্ন</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+      } else if (currentAdminTab === 'payments') {
+        c.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 border-b text-slate-600"><tr><th class="text-left p-4">TrxID</th><th class="text-left p-4">শিক্ষার্থী</th><th class="text-left p-4">মেথড</th><th class="text-left p-4">পরিমাণ</th><th class="text-left p-4">স্ট্যাটাস</th><th class="text-right p-4">অ্যাকশন</th></tr></thead><tbody>${db.payments.map(p => `<tr class="border-b border-slate-100"><td class="p-4 font-en font-bold text-navy">${esc(p.trxId)}</td><td class="p-4">${esc(p.studentName)}</td><td class="p-4">${esc(p.method)}</td><td class="p-4 font-en font-bold">৳${p.amount}</td><td class="p-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${p.status==='Verified'?'bg-emerald-100 text-emerald-700':p.status==='Rejected'?'bg-red-100 text-red-700':'bg-amber-100 text-amber-800'}">${esc(p.status)}</span></td><td class="p-4 text-right whitespace-nowrap">${p.status==='Pending'?`<button onclick="setPaymentStatus('${p.id}','Verified')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold mr-1">Verify</button><button onclick="setPaymentStatus('${p.id}','Rejected')" class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold">Reject</button>`:'<span class="text-xs text-slate-400">সম্পন্ন</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+      } else if (currentAdminTab === 'students') {
+        c.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4"><input type="text" id="admin-stu-search" oninput="renderStudentRows()" placeholder="নাম, রোল বা মোবাইল দিয়ে খুঁজুন..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm w-full sm:w-72" /><div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 border-b text-slate-600"><tr><th class="text-left p-3">রোল/আইডি</th><th class="text-left p-3">নাম</th><th class="text-left p-3">ব্যাচ</th><th class="text-left p-3">মোবাইল</th><th class="text-right p-3">অ্যাকশন</th></tr></thead><tbody id="admin-student-tbody"></tbody></table></div></div>`;
+        renderStudentRows();
+      } else if (currentAdminTab === 'notices') {
+        c.innerHTML = `<div class="grid lg:grid-cols-12 gap-6"><form onsubmit="addNotice(event)" class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3 h-fit"><h3 class="font-bold text-navy">নতুন নোটিশ প্রকাশ করুন</h3><input type="text" id="n-title" required placeholder="শিরোনাম" class="w-full px-3 py-2 rounded-xl border text-sm" /><select id="n-cat" class="w-full px-3 py-2 rounded-xl border text-sm bg-white"><option>ভর্তি</option><option>পরীক্ষা</option><option>রেজাল্ট</option><option>সাধারণ</option></select><textarea id="n-details" required rows="3" placeholder="বিস্তারিত..." class="w-full px-3 py-2 rounded-xl border text-sm"></textarea><label class="flex items-center gap-2 text-sm"><input type="checkbox" id="n-pin" /> হোমপেজে পিন করুন</label><button type="submit" class="w-full py-2.5 rounded-xl bg-navy text-white font-bold text-sm">প্রকাশ করুন</button></form><div class="lg:col-span-7 space-y-3">${db.notices.map(n => `<div class="bg-white p-4 rounded-2xl border shadow-sm flex justify-between gap-3"><div><div class="text-xs text-teal font-bold">${n.pinned?'📌 ':''}${esc(n.category)} • ${esc(n.date)}</div><h4 class="font-bold text-navy">${esc(n.title)}</h4><p class="text-xs text-slate-600 mt-1">${esc(n.details)}</p></div><div class="flex flex-col gap-1"><button onclick="togglePinNotice('${n.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">${n.pinned?'Unpin':'Pin'}</button><button onclick="deleteNotice('${n.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold">ডিলিট</button></div></div>`).join('')}</div></div>`;
+      } else if (currentAdminTab === 'results') {
+        c.innerHTML = `<form onsubmit="publishResult(event)" class="bg-white p-5 rounded-2xl border shadow-sm space-y-4"><h3 class="font-bold text-navy">নতুন রেজাল্ট প্রকাশ করুন</h3><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"><input type="text" id="r-roll" required placeholder="রোল (SC-2027-101)" class="px-3 py-2 rounded-xl border text-sm font-en uppercase" /><input type="text" id="r-name" required placeholder="শিক্ষার্থীর নাম" class="px-3 py-2 rounded-xl border text-sm" /><input type="text" id="r-batch" required value="SSC 2027" class="px-3 py-2 rounded-xl border text-sm" /><input type="text" id="r-exam" required value="ফাইনাল মডেল টেস্ট ২০২৭" class="px-3 py-2 rounded-xl border text-sm" /><input type="number" id="r-marks" required placeholder="নম্বর (১০০)" class="px-3 py-2 rounded-xl border text-sm font-en" /><input type="text" id="r-gpa" required placeholder="GPA (5.00)" class="px-3 py-2 rounded-xl border text-sm font-en" /><select id="r-grade" class="px-3 py-2 rounded-xl border text-sm bg-white"><option>A+</option><option>A</option><option>A-</option><option>B</option><option>C</option><option>F</option></select><button type="submit" class="px-4 py-2 rounded-xl bg-teal text-white font-bold text-sm">প্রকাশ করুন</button></div></form>`;
+      } else if (currentAdminTab === 'materials') {
+        c.innerHTML = `<form onsubmit="addMaterial(event)" class="bg-white p-5 rounded-2xl border shadow-sm space-y-4"><h3 class="font-bold text-navy">নতুন স্টাডি ম্যাটেরিয়াল যুক্ত করুন</h3><div class="grid sm:grid-cols-2 gap-3"><input type="text" id="m-title" required placeholder="শিরোনাম" class="px-3 py-2 rounded-xl border text-sm" /><input type="text" id="m-subject" required placeholder="বিষয়" class="px-3 py-2 rounded-xl border text-sm" /><select id="m-batch" class="px-3 py-2 rounded-xl border text-sm bg-white"><option>SSC 2027</option><option>HSC 2027</option><option>Class 9</option><option>Class 10</option><option>Model Test Batch</option></select><select id="m-type" class="px-3 py-2 rounded-xl border text-sm bg-white"><option>PDF নোট</option><option>লেকচার শিট</option><option>সাজেশন</option><option>সিলেবাস</option></select><textarea id="m-desc" required rows="2" placeholder="বিবরণ..." class="sm:col-span-2 px-3 py-2 rounded-xl border text-sm"></textarea></div><button type="submit" class="px-6 py-2.5 rounded-xl bg-navy text-white font-bold text-sm">আপলোড করুন</button></form>`;
+      }
+    }
+
+    function approveAdmission(appId) {
+      const a = db.admissions.find(x => x.appId === appId); if (!a) return;
+      a.status = 'Approved';
+      const newRoll = `SC-2027-${101 + db.students.length}`;
+      db.students.unshift({ id: newRoll, nameBn: a.nameBn, nameEn: a.nameEn, father: a.father, mother: a.mother, phone: a.phone, guardianPhone: a.guardianPhone, batch: a.batch, address: a.address, prevResult: a.prevResult, status: 'Active', admissionDate: a.date });
+      const pay = db.payments.find(p => p.refId === appId); if (pay) pay.status = 'Verified';
+      saveDB(); toast(`অনুমোদিত! নতুন আইডি: ${newRoll}`); renderAdminTab();
+    }
+    function rejectAdmission(appId) {
+      const a = db.admissions.find(x => x.appId === appId); if (!a) return;
+      a.status = 'Rejected';
+      const pay = db.payments.find(p => p.refId === appId); if (pay) pay.status = 'Rejected';
+      saveDB(); toast('আবেদন বাতিল হয়েছে।', 'warning'); renderAdminTab();
+    }
+    function setPaymentStatus(id, status) {
+      const p = db.payments.find(x => x.id === id); if (p) p.status = status;
+      saveDB(); toast(`স্ট্যাটাস ${status} করা হয়েছে`, 'info'); renderAdminTab();
+    }
+    function renderStudentRows() {
+      const q = (document.getElementById('admin-stu-search')?.value || '').toLowerCase();
+      document.getElementById('admin-student-tbody').innerHTML = db.students.filter(s => s.nameBn.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.phone.includes(q)).map(s => `<tr class="border-b"><td class="p-3 font-en font-bold text-navy">${esc(s.id)}</td><td class="p-3 font-bold">${esc(s.nameBn)}</td><td class="p-3">${esc(s.batch)}</td><td class="p-3 font-en">${esc(s.phone)}</td><td class="p-3 text-right"><button onclick="deleteStudent('${s.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold">ডিলিট</button></td></tr>`).join('');
+    }
+    function deleteStudent(id) { db.students = db.students.filter(s => s.id !== id); saveDB(); toast('মুছে ফেলা হয়েছে।', 'warning'); renderAdminTab(); }
+    function addNotice(e) { e.preventDefault(); db.notices.unshift({ id: `N-${Date.now()}`, title: document.getElementById('n-title').value, category: document.getElementById('n-cat').value, date: new Date().toISOString().slice(0,10), pinned: document.getElementById('n-pin').checked, details: document.getElementById('n-details').value }); saveDB(); renderTicker(); toast('নোটিশ প্রকাশিত হয়েছে!'); renderAdminTab(); }
+    function togglePinNotice(id) { const n = db.notices.find(x => x.id === id); if (n) n.pinned = !n.pinned; saveDB(); renderTicker(); renderAdminTab(); }
+    function deleteNotice(id) { db.notices = db.notices.filter(x => x.id !== id); saveDB(); renderTicker(); toast('নোটিশ মুছে ফেলা হয়েছে।', 'warning'); renderAdminTab(); }
+    function publishResult(e) { e.preventDefault(); const grade = document.getElementById('r-grade').value; db.results.unshift({ id: `RES-${Date.now()}`, roll: document.getElementById('r-roll').value.toUpperCase(), name: document.getElementById('r-name').value, batch: document.getElementById('r-batch').value, examName: document.getElementById('r-exam').value, published: true, subjects: [{ name: 'সর্বমোট', marks: Number(document.getElementById('r-marks').value), total: 100 }], gpa: document.getElementById('r-gpa').value, grade, status: grade==='F'?'Fail':'Pass' }); saveDB(); toast('রেজাল্ট প্রকাশিত হয়েছে!'); e.target.reset(); }
+    function addMaterial(e) { e.preventDefault(); db.materials.unshift({ id: `MAT-${Date.now()}`, title: document.getElementById('m-title').value, subject: document.getElementById('m-subject').value, batch: document.getElementById('m-batch').value, type: document.getElementById('m-type').value, date: new Date().toISOString().slice(0,10), description: document.getElementById('m-desc').value }); saveDB(); toast('ম্যাটেরিয়াল যুক্ত হয়েছে!'); e.target.reset(); }
+
+    navigate('home');
+  </script>
+</body>
+</html>
